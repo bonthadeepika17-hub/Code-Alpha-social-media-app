@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Mini Social Media</title>
+</head>
+<body>
+    <h1>Mini Social Media Platform</h1>
+
+    <button onclick="loadPosts()">Show Posts</button>
+
+    <div id="posts"></div>
+
+    <script>
+        async function loadPosts() {
+            const res = await fetch('http://localhost:5000/api/posts/all');
+            const posts = await res.json();
+
+            let output = "";
+
+            posts.forEach(post => {
+                output += `
+                    <h3>${post.user}</h3>
+                    <p>${post.content}</p>
+                    <p>Likes: ${post.likes}</p>
+                    <hr>
+                `;
+            });
+
+            document.getElementById("posts").innerHTML = output;
+        }
+    </script>
+</body>
+</html>
